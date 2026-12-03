@@ -1,0 +1,99 @@
+%% Q 增量：关键时序（对应 docs/增量设计-插件市场与P1功能.md §4）
+%% 图 1：plan-first 一轮（D3：approve 后复用同一 turnId，消息不重建）
+
+sequenceDiagram
+    participant UI
+    participant Rpc as RpcServer
+    participant S as Session
+    participant P as Provider
+    participant PL as plan.ts
+    participant PE as PolicyEngine
+
+    UI->>Rpc: turn/start {input, mode:"plan", cwd}
+    Rpc-->>UI: {sessionId, turnId}
+    Rpc->>S: runTurn({mode:"plan", toolGuard, extraSections:[planDirective]})
+    S->>S: state=planning；工具集裁剪为 PLAN_READONLY_TOOLS
+    loop 最多 MAX_PLAN_STEPS=4
+        S->>P: streamTurn(messages, 只读 tools)
+        P-->>S: tool_call read_file / list_files
+        S->>PE: evaluate(call)
+        Note over PE: 第二道防线：写类强制 deny(plan_mode_readonly)
+        S->>S: explored.push("read_file:xxx")
+        S->>P: tool_result
+    end
+    P-->>S: tool_call submit_plan{steps}
+    S->>S: state=awaiting_approval
+    S-->>Rpc: onPlanProposed(plan)
+    Rpc-->>UI: notify plan/proposed {turnId, planId, steps, explored, readonly:true}
+    UI->>Rpc: plan/approve {turnId, steps(可能被编辑)}
+    Rpc->>S: planGate resolve approve
+    S->>PL: writePlanFile(cwd, steps)
+    Note over PL: 写 .q/plan.json（与 update_plan 同格式）
+    S->>S: state=streaming/executing_tools（工具集恢复全量，消息数组不重建）
+    S->>P: streamTurn(messages 续接, 全量 tools)
+    P-->>S: write_file / apply_patch / git_commit
+    S-->>Rpc: onToolCall → turn/tool_call（常规审批不受影响）
+    S-->>Rpc: onDone("end_turn")
+    Rpc-->>UI: turn/done {turnId, stopReason}
+
+---
+
+%% 图 2：子代理调用（D4：无交互审批通道 → 写操作 deny、只读放行；depth≥1 禁嵌套）
+
+sequenceDiagram
+    participant PS as 父Session(turn)
+    participant SA as subagent.ts
+    participant CS as 子Session(depth=1)
+    participant PE as PolicyEngine
+    participant UI
+
+    PS->>SA: run(spawn_subagent {task, tools?, model?, maxSteps?})
+    SA-->>UI: subagent/update {status:"running", steps:0}
+    SA->>CS: new Session(provider, createTools(1))
+    Note over CS: depth=1 → 无 spawn_subagent（禁嵌套）
+    SA->>CS: runTurn({approvalPolicy:"ask", tools: 白名单过滤, maxSteps})
+    loop 子代理循环
+        CS->>PE: evaluate(call, {cwd})
+        alt 只读（score<=10 且 mode=ask）→ auto
+            CS->>CS: 执行，计入 toolsUsed/filesTouched
+        else 写操作（score>=45 → ask）且无 onApprovalRequired
+            CS->>CS: approved=false → tool_result "approval rejected"
+            CS-->>SA: onToolResult(ok:false) → denied.push({tool, code:"approval_unavailable"})
+        else 白名单外的工具
+            SA->>SA: toolGuard deny → code "not_in_whitelist"
+        end
+    end
+    SA->>SA: buildSummary() → {ok, summary, steps, toolsUsed, filesTouched, denied, stopReason}
+    SA-->>UI: subagent/update {status:"done", summary, toolsUsed, denied}
+    SA-->>PS: 结构化摘要文本（≤1200 字，不含全文）
+
+---
+
+%% 图 3：扩展安装（本地目录源，两阶段提交；失败零变更）
+
+sequenceDiagram
+    participant UI
+    participant R as routes/market.ts
+    participant M as MarketStore
+    participant A as InstallerAdapter
+    participant FS as 文件系统
+    participant RT as PluginHost/SkillRegistry/McpManager
+
+    UI->>R: market/install {path, force?}
+    R->>M: install({path, force})
+    M->>FS: readManifest(sourceDir)
+    alt manifest 缺失/非法
+        M-->>R: {ok:false, code:"manifest_missing"}
+        R-->>UI: 失败（本机零变更）
+    end
+    M->>M: validateItem(item)（§3.2 校验表；env 明文 → 拒绝 D6）
+    M->>M: checkConflict(installed[id])（同版本/异版本 !force → version_conflict）
+    M->>FS: copyDir(sourceDir → items/.tmp-<id>)
+    M->>FS: fs.rename(.tmp-<id> → items/<id>)（原子落位）
+    M->>A: adapter[type].install(item, targetDir)
+    A->>RT: plugin → 待 reload 时扫描 / skill → SkillRegistry.reload()
+    A->>RT: mcp → addServer 写 mcp.json 并 reloadMcp()
+    M->>FS: 最后写 installed.json（追加记录，enabled=true）
+    M-->>R: {ok:true, item, requiresNewSession:true}
+    R-->>UI: 成功
+    Note over M,FS: 任一步失败 → cleanup()：删临时目录 / 回滚 mcp.json 新增项 / 重载注册表 / 不写 installed.json

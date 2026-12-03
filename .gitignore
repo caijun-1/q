@@ -1,0 +1,30 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+release/
+build/app.zip
+build/QSetupUI.exe
+build/*.bmp
+build/logo-512.png
+build/uninstallerIcon.ico
+
+# Local Runtime Data & Databases
+.fusion-data/
+.workbuddy/
+.q/
+q.db/
+q.db
+q.db-*
+
+# Secrets & Environment
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# Logs & OS Artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,133 @@
+{
+  "name": "fusion-agent",
+  "productName": "Q",
+  "version": "1.0.0",
+  "author": "Q Team",
+  "private": true,
+  "type": "module",
+  "main": "apps/desktop/main.cjs",
+  "description": "Q — 融合 Claude 对话体验与 Codex 工程内核的本地智能体。",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "build:kernel": "node scripts/build-kernel.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "smoke": "tsx scripts/smoke-rpc.ts",
+    "smoke:prompt": "tsx scripts/smoke-prompt.ts",
+    "smoke:prompt-rpc": "tsx scripts/smoke-prompt-rpc.ts",
+    "smoke:anthropic": "tsx scripts/smoke-anthropic.ts",
+    "smoke:responses": "tsx scripts/smoke-responses.ts",
+    "smoke:custom": "tsx scripts/smoke-custom.ts",
+    "smoke:m4": "tsx scripts/smoke-m4.ts",
+    "smoke:m5": "tsx scripts/smoke-m5.ts",
+    "smoke:m6": "tsx scripts/smoke-m6.ts",
+    "smoke:tools": "tsx scripts/smoke-tools.ts",
+    "smoke:policy-enhance": "tsx scripts/smoke-policy-enhance.ts",
+    "smoke:templates": "tsx scripts/smoke-templates.ts",
+    "smoke:ws": "tsx scripts/smoke-ws.ts",
+    "smoke:market": "tsx scripts/smoke-market.ts",
+    "smoke:skill": "tsx scripts/smoke-skill.ts",
+    "smoke:plan": "tsx scripts/smoke-plan.ts",
+    "smoke:git": "tsx scripts/smoke-git.ts",
+    "smoke:behavior": "tsx scripts/smoke-behavior.ts",
+    "smoke:path-guard": "tsx scripts/smoke-path-guard.ts",
+    "smoke:approval": "tsx scripts/smoke-approval.ts",
+    "smoke:builtin-skills": "tsx scripts/smoke-builtin-skills.ts",
+    "generate:ts": "tsx scripts/generate-ts.ts",
+    "desktop": "electron apps/desktop/main.cjs",
+    "smoke:i18n": "node scripts/run-electron.cjs scripts/smoke-i18n.cjs",
+    "smoke:all": "node scripts/smoke-all.cjs",
+    "smoke:docx": "tsx scripts/smoke-docx.ts",
+    "smoke:xlsx": "tsx scripts/smoke-xlsx.ts",
+    "smoke:pptx": "tsx scripts/smoke-pptx.ts",
+    "smoke:design-skill": "tsx scripts/smoke-design-skill.ts",
+    "smoke:research": "tsx scripts/smoke-research.ts",
+    "smoke:pdf": "tsx scripts/smoke-pdf.ts",
+    "smoke:messages": "tsx scripts/smoke-messages.ts",
+    "smoke:artifact": "tsx scripts/smoke-artifact.ts",
+    "smoke:artifact-ui": "node scripts/run-electron.cjs scripts/smoke-artifact-ui.cjs",
+    "smoke:settings-ui": "node scripts/run-electron.cjs scripts/smoke-settings-ui.cjs",
+    "smoke:composer-ui": "node scripts/run-electron.cjs scripts/smoke-composer-ui.cjs",
+    "smoke:checkpoint": "tsx scripts/smoke-checkpoint.ts",
+    "smoke:privacy": "tsx scripts/smoke-privacy.ts",
+    "smoke:v1-ui": "node scripts/run-electron.cjs scripts/smoke-v1-ui.cjs",
+    "smoke:sqlite": "tsx scripts/smoke-sqlite.ts",
+    "smoke:rag": "tsx scripts/smoke-rag.ts",
+    "smoke:mission": "tsx scripts/smoke-mission.ts",
+    "smoke:harness": "tsx scripts/smoke-harness.ts",
+    "eval:gate": "tsx scripts/eval-run.ts",
+    "bench:desktop": "node scripts/bench-desktop.cjs",
+    "release:gate": "npm run typecheck && npm run build:kernel && npm run eval:gate && npm run bench:desktop",
+    "pack:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-installer-assets.ps1",
+    "dist:win": "npm run build:kernel && electron-builder --win dir --x64 && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-modern-installer.ps1"
+  },
+  "build": {
+    "appId": "com.q.desktop.agent",
+    "productName": "Q",
+    "copyright": "Copyright © 2026 Q",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "apps/desktop/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/cli.mjs",
+        "to": "dist/cli.mjs"
+      },
+      {
+        "from": "skills",
+        "to": "skills"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Q-Setup-${version}-${arch}.${ext}",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Q",
+      "uninstallDisplayName": "Q 桌面智能体 ${version}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/uninstallerIcon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "include": "build/installer.nsh",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
