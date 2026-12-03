@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="apps/desktop/renderer/assets/readme-banner.svg" alt="Q Banner" width="100%" />
+  <img src="apps/desktop/renderer/assets/readme-hero.png" alt="Q Banner" width="100%" />
 
   <br />
   <br />
