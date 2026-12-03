@@ -1,89 +1,95 @@
 <div align="center">
+  <img src="apps/desktop/renderer/assets/readme-banner.svg" alt="Q Banner" width="100%" />
+
   <br />
-  <img src="apps/desktop/renderer/assets/logo-128.png" width="88" height="88" alt="Q Logo" />
-  <h1>Q</h1>
-  <p><strong>A Local-First Desktop AI Agent</strong><br />Combining refined conversational craft with a deterministic local engineering kernel.</p>
+  <br />
 
   <p>
-    <a href="./README.md"><strong>English</strong></a>
-    &nbsp;·&nbsp;
-    <a href="./README.zh-CN.md">简体中文</a>
-    &nbsp;·&nbsp;
-    <a href="https://github.com/caijun-1/q/releases/latest">Download v1.0.0</a>
-    &nbsp;·&nbsp;
-    <a href="https://caijun-1.github.io/q-site/">Docs &amp; Site</a>
+    <a href="./README.md"><strong>简体中文</strong></a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="./README.en.md">English</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://github.com/caijun-1/q/releases/latest">下载 Windows 安装包</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://caijun-1.github.io/q-site/">文档站点</a>
   </p>
 
   <p>
     <a href="https://github.com/caijun-1/q/releases/latest">
-      <img src="https://img.shields.io/badge/release-v1.0.0-d97757?style=flat-square" alt="Release v1.0.0" />
+      <img src="https://img.shields.io/badge/Download-Q_v1.0.0_Windows_x64-d97757?style=for-the-badge&logo=windows11&logoColor=white" alt="Download v1.0.0" />
     </a>
+  </p>
+
+  <p>
     <a href="https://github.com/caijun-1/q/releases">
-      <img src="https://img.shields.io/github/downloads/caijun-1/q/total?style=flat-square&color=3d3b39&label=downloads" alt="Downloads" />
+      <img src="https://img.shields.io/github/downloads/caijun-1/q/total?style=flat-square&color=3d3b39&label=%E4%B8%8B%E8%BD%BD%E9%87%8F" alt="Downloads" />
     </a>
-    <img src="https://img.shields.io/badge/platform-Windows%20x64-3d3b39?style=flat-square" alt="Platform Windows x64" />
-    <img src="https://img.shields.io/badge/node-%3E%3D20-2f7a52?style=flat-square" alt="Node >=20" />
+    <img src="https://img.shields.io/badge/Node.js-%3E%3D20-2f7a52?style=flat-square" alt="Node >=20" />
+    <img src="https://img.shields.io/badge/Electron-45-3d3b39?style=flat-square" alt="Electron 45" />
+    <img src="https://img.shields.io/badge/SQLite-WAL-66645e?style=flat-square" alt="SQLite WAL" />
     <a href="./LICENSE">
-      <img src="https://img.shields.io/badge/license-MIT-66645e?style=flat-square" alt="MIT License" />
+      <img src="https://img.shields.io/badge/License-MIT-66645e?style=flat-square" alt="MIT License" />
     </a>
   </p>
 </div>
 
-<br />
+---
 
-## Overview
+## 产品简介
 
-**Q** is a local-first desktop AI agent built for developers and power users. It pairs an **Electron desktop shell** with a **stdio NDJSON JSON-RPC engineering kernel**. All conversations, long-term memory, SQLite knowledge base indexes, token usage analytics, and API keys stay strictly on your machine — no relay server required.
+**Q** 是一款面向开发者与高频知识工作者的**本地优先（Local-First）桌面智能体**，采用 **Electron 桌面壳 + stdio NDJSON JSON-RPC 工程内核** 的双进程架构。
+
+所有会话记录、长期记忆、SQLite 本地知识库索引、Token 消耗统计与 API 密钥均严格保存在你的本机，不经过任何第三方中转服务器。
 
 ---
 
-## Key Capabilities
+## 核心特性
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>Multi-Model &amp; Compare Mode</strong><br />
-      Bring your own keys for Anthropic, OpenAI-compatible APIs (DeepSeek, etc.), OpenAI Responses, custom relays, or local Ollama / LM Studio. Run models side by side and adopt the best response in one click.
+      <h3>多模型自由配置与同屏对比</h3>
+      支持 Anthropic、OpenAI 兼容（DeepSeek 等）、OpenAI Responses、自定义中转站以及本机 Ollama / LM Studio。支持多模型同屏对比（Compare Mode）并一键采纳最佳回复。
     </td>
     <td width="50%" valign="top">
-      <strong>Token Heatmap &amp; Analytics</strong><br />
-      Local SQLite WAL accounting with a 5-level terracotta heatmap, 60fps contribution snake animation, cache-hit savings ring, 24-hour activity peaks, model breakdown filters, and per-day session drill-down.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Deterministic Local Kernel</strong><br />
-      Structured code &amp; Markdown chunking with RRF hybrid RAG search, automatic skill routing, content-addressed large output offloading, plan handshakes, and automatic empty-reply self-healing.
-    </td>
-    <td width="50%" valign="top">
-      <strong>Granular Approvals &amp; Privacy Lock</strong><br />
-      Three approval tiers (Manual / Auto / Full Access), unified diff previews before file writes, checkpoint rollback, and a Local-Only privacy lock that blocks external network models and web tools.
+      <h3>Token 贪吃蛇热力图与多维洞察</h3>
+      内置 SQLite WAL 持久化记账，提供 5 级暖陶土热力图、60fps 贪吃蛇动效、缓存命中率仪表盘、24 小时高峰分布、模型占比联动筛选与单日会话明细下钻。
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>Native Desktop Craft</strong><br />
-      Full GFM Markdown (tables, blockquotes, task lists, code blocks), custom terracotta controls, bilingual UI (EN / 简体中文), global Quick Bar (<code>Alt+Space</code>), high-DPI tray, and a custom frameless installer/uninstaller.
+      <h3>确定性本地工程内核</h3>
+      支持代码与文档结构化分块及 RRF 混合知识库检索（RAG）、Skill 自动路由、大输出内容寻址落盘读取、计划握手与独立创作任务空回复自愈。
     </td>
     <td width="50%" valign="top">
-      <strong>Extensible Ecosystem</strong><br />
-      First-class stdio MCP server management, local plugin loading, built-in office &amp; design skills (DOCX / XLSX / PPTX / PDF / Frontend Design), and unattended scheduled automations.
+      <h3>细粒度审批与离线隐私锁</h3>
+      提供手动审批、自动审批与完全访问三档策略；写入文件前展示 Unified Diff 变更预览；支持检查点时光倒流与 Local-Only 离线隐私锁。
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>原生桌面交互与专业排版</h3>
+      完整支持 GFM Markdown（表格、引用块、分割线、任务列表）、专属暖陶土下拉框与开关、中英双语界面、全局快捷提问（<code>Alt+Space</code>）、高分屏托盘与浅色无边框超清安装/卸载向导。
+    </td>
+    <td width="50%" valign="top">
+      <h3>可扩展工具与技能生态</h3>
+      原生支持 stdio MCP 服务器管理、本地插件加载、内置办公与设计技能（DOCX / XLSX / PPTX / PDF / Frontend Design）及无人值守定时自动化。
     </td>
   </tr>
 </table>
 
 ---
 
-## Architecture
+## 系统架构
 
 ```mermaid
 flowchart LR
-  UI["Electron Desktop Shell<br/>Frameless UI · Quick Bar · High-DPI Tray"]
-  IPC["Preload Bridge &amp;<br/>16ms Frame Batching"]
-  Kernel["Q Engineering Kernel<br/>stdio NDJSON JSON-RPC"]
-  Providers["Model Providers<br/>Anthropic · OpenAI · Responses · Ollama"]
-  Store["Local SQLite WAL<br/>RAG Index · Token Usage · Memory"]
-  Tools["Tool Runtime<br/>Diff Guard · Checkpoints · MCP · Skills"]
+  UI["Electron 桌面壳<br/>无边框界面 · 快捷栏 · 高分屏托盘"]
+  IPC["Preload 桥接与<br/>16ms 帧聚合通道"]
+  Kernel["Q 工程内核<br/>stdio NDJSON JSON-RPC"]
+  Providers["多模型适配器<br/>Anthropic · OpenAI · Responses · Ollama"]
+  Store["本机 SQLite WAL<br/>混合知识库 · 用量记账 · 长期记忆"]
+  Tools["工具运行时<br/>Diff 审批 · 检查点 · MCP · 技能路由"]
 
   UI <--> IPC
   IPC <--> Kernel
@@ -94,19 +100,19 @@ flowchart LR
 
 ---
 
-## Quick Start
+## 快速开始
 
-### Option 1 — Windows Installer (Recommended)
+### 方式一：安装 Windows 正式版（推荐）
 
-Download **`Q-Setup-1.0.0-x64.exe`** from [GitHub Releases](https://github.com/caijun-1/q/releases/latest) and run it directly:
+前往 [GitHub Releases](https://github.com/caijun-1/q/releases/latest) 下载 **`Q-Setup-1.0.0-x64.exe`** 双击即可安装：
 
-- No administrator privileges required (per-user install)
-- Clean light theme by default with Per-Monitor V2 high-DPI rendering
-- Uninstaller preserves local chats, token history, and API keys unless explicitly cleared
+- 无需管理员权限，支持自定义安装路径与快捷方式
+- 默认清爽白天主题，内置 Per-Monitor V2 高分屏超清安装/卸载向导
+- 卸载时默认安全保留本机对话记录、Token 热力图与模型配置
 
-### Option 2 — Run from Source
+### 方式二：从源码运行
 
-Requires **Node.js >= 20**.
+前置环境：**Node.js >= 20**
 
 ```bash
 git clone https://github.com/caijun-1/q.git
@@ -116,67 +122,60 @@ npm run build:kernel
 npm run desktop
 ```
 
-### Build Windows Installer
+### 本地打包 Windows 安装程序
 
 ```bash
 npm run dist:win
 ```
 
-Output: `release/Q-Setup-1.0.0-x64.exe`
+构建完成后，单文件安装包输出至 `release/Q-Setup-1.0.0-x64.exe`。
 
 ---
 
-## Quality Gates & Verification
+## 质量校验与发布门禁
 
 ```bash
-npm run typecheck      # TypeScript strict type checking
-npm run release:gate   # typecheck + kernel bundle + RAG/Skill/Security eval + cold-start benchmark
-npm run smoke:all      # Full kernel and headless Electron UI smoke suite
+npm run typecheck      # TypeScript 严格类型检查
+npm run release:gate   # 类型检查 + 内核预编译 + RAG/Skill/安全评估 + 冷启性能基准
+npm run smoke:all      # 全量内核与无头 Electron 真机 UI 冒烟测试
 ```
 
 <details>
-<summary><strong>Project Structure</strong></summary>
+<summary><strong>项目目录结构</strong></summary>
 
 ```text
 Q/
-├── apps/desktop/          # Electron main process, preload bridge, renderer UI & design tokens
+├── apps/desktop/          # Electron 桌面主进程、预加载桥、渲染层 UI 与设计令牌
 ├── src/
-│   ├── kernel/            # JSON-RPC kernel, session state machine, tools, RAG, skills, usage store
-│   ├── providers/         # Anthropic, OpenAI, Responses, and custom endpoint adapters
-│   └── prompts/           # Behavior rules and prompt assembly
-├── skills/                # Built-in skills (DOCX, XLSX, PPTX, PDF, Frontend Design)
-├── installer-ui/          # Native Per-Monitor V2 high-DPI frameless WPF installer & uninstaller
-├── scripts/               # Kernel bundler, installer builder, eval gate, and smoke tests
-├── site/                  # Documentation & changelog site
-└── docs/                  # Release handbook, GitHub publishing guide, and architecture docs
+│   ├── kernel/            # JSON-RPC 内核、会话状态机、工具、RAG、技能、用量统计
+│   ├── providers/         # Anthropic / OpenAI / Responses / 自定义端点适配器
+│   └── prompts/           # 行为约束与系统提示词组装
+├── skills/                # 内置技能清单（DOCX / XLSX / PPTX / PDF / Frontend Design）
+├── installer-ui/          # 原生 Per-Monitor V2 高清无边框安装与卸载向导（WPF）
+├── scripts/               # 内核预编译、打包脚本、自动化评估门禁与 UI 冒烟测试
+└── site/                  # 资料库与更新日志静态站点
 ```
 
 </details>
 
 <details>
-<summary><strong>Keyboard Shortcuts</strong></summary>
+<summary><strong>常用快捷键</strong></summary>
 
-| Shortcut | Action |
+| 快捷键 | 功能 |
 | --- | --- |
-| `Ctrl+N` | New chat |
-| `Ctrl+K` | Command palette &amp; chat search |
-| `Ctrl+B` | Toggle sidebar |
-| `Ctrl+Shift+B` | Toggle right workbench panel |
-| `Ctrl+Shift+M` | Open Mission Control (parallel tasks) |
-| `Alt+Space` | Global Quick Bar |
-| `Ctrl+,` | Open settings |
-| `Esc` | Close modal / stop generation |
+| `Ctrl+N` | 新建对话 |
+| `Ctrl+K` | 命令面板与全量对话搜索 |
+| `Ctrl+B` | 收起 / 展开侧边栏 |
+| `Ctrl+Shift+B` | 展开 / 收起右侧工作台 |
+| `Ctrl+Shift+M` | 打开多任务指挥台 |
+| `Alt+Space` | 全局悬浮快捷提问 |
+| `Ctrl+,` | 打开设置 |
+| `Esc` | 关闭弹窗 / 停止生成 |
 
 </details>
 
 ---
 
-## Documentation
+## 开源协议
 
-- [Release Handbook (更新手册)](./docs/更新手册.md)
-- [Release Notes &amp; GitHub Guide (发布说明)](./docs/发布说明.md)
-- [GitHub Credential Guide (连接方式说明)](./docs/GitHub连接方式说明.md)
-
-## License
-
-Licensed under the [MIT License](./LICENSE).
+本项目基于 [MIT License](./LICENSE) 开源。

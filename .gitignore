@@ -16,6 +16,14 @@ q.db/
 q.db
 q.db-*
 
+# Internal Planning & Process Docs (kept locally, excluded from public repo)
+产品设计需求与功能策划.md
+协议对账表.md
+增强可行性评估.md
+策划书.md
+项目小组与推进计划.md
+docs/
+
 # Secrets & Environment
 .env
 .env.*
